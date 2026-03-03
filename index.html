@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cute Clock + Stopwatch</title>
+    <style>
+        body {
+            background: #ffe4ec; /* pastel pink background */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            margin-top: 60px;
+            background-image: url('https://plus.unsplash.com/premium_vector-1740997119056-b000437b246d?w=352&dpr=2&h=367&auto=format&fit=crop&q=60&ixlib=rb-4.1.0'); /* cute pattern */
+        }
+
+        .box {
+            background: #ffd6e8;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border: 4px #ff6f91; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 111, 145, 0.6);
+        }
+
+        h1 {
+            color: #ff95ae;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        #clock, #stopwatch {
+            font-size: 40px;
+            color: #ff6cc4;
+            font-weight: bold;
+            letter-spacing: 2px;
+            ;    
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 8px;
+            font-size: 12px;
+            border: 2px solid #f57391;
+            background: #ffbbd6;
+            color:#ff6cc4;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ff9bb4;
+            color: #e2c5cf;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1> Digital Clock</h1>
+        <div id="clock">00:00:00</div>
+
+        <h1>⏱ Cute Stopwatch</h1>
+        <div id="stopwatch">00:00:00</div>
+
+        <button onclick="startTimer()">START</button>
+        <button onclick="stopTimer()">STOP</button>
+        <button onclick="resetTimer()">RESET</button>
+    </div>
+
+    <script>
+        // Digital Clock
+        function showTime() {
+            const now = new Date();
+            let h = String(now.getHours()).padStart(2, '0');
+            let m = String(now.getMinutes()).padStart(2, '0');
+            let s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+        }
+        setInterval(showTime, 1000);
+        showTime();
+
+        // Stopwatch
+        let sec=0, min=0, hr=0, interval=null;
+
+        function updateStopwatch() {
+            sec++;
+            if (sec === 60) { sec = 0; min++; }
+            if (min === 60) { min = 0; hr++; }
+            document.getElementById("stopwatch").textContent =
+              `${hr.toString().padStart(2,'0')}:${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+        }
+
+        function startTimer() {
+            if (!interval) interval = setInterval(updateStopwatch, 1000);
+        }
+        function stopTimer() {
+            clearInterval(interval);
+            interval = null;
+        }
+        function resetTimer() {
+            clearInterval(interval);
+            interval = null;
+            sec=0; min=0; hr=0;
+            document.getElementById("stopwatch").textContent = "00:00:00";
+        }
+    </script>
+
+</body>
+</html>
